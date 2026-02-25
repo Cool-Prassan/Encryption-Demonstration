@@ -1,0 +1,123 @@
+:root{
+  --bg:#061223; --panel:#0e2233; --accent:#3fc0ff; --muted:#94b6d9; --card:#071b2a;
+  --white:#eaf6ff;
+}
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Inter,system-ui,Arial;
+  background:linear-gradient(180deg,#041026,#071428);
+  color:var(--white);
+}
+
+header{
+  padding:18px 28px;
+}
+header h1{
+  margin:0;
+  font-size:20px;
+}
+.lead{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:18px;
+  padding:18px 28px;
+}
+
+.sidebar{
+  background:var(--card);
+  padding:14px;
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.sidebar button{
+  background:linear-gradient(180deg,var(--accent),#1b9be0);
+  border:none;
+  color:#04202e;
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+  text-align:left;
+  font-weight:700;
+}
+.sidebar button:disabled{
+  opacity:0.45;
+  cursor:not-allowed;
+  background:rgba(255,255,255,0.03);
+}
+.sidebar input{
+  padding:8px;
+  border-radius:8px;
+  border:none;
+}
+.note{
+  margin-top:8px;
+  padding:8px;
+  background:rgba(255,255,255,0.02);
+  border-radius:8px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.content{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  padding-left:6px;
+}
+
+/* ★★★★★ KEY FIX — prevents sideways scrolling */
+.panel pre{
+  margin:0;
+  background:#071928;
+  padding:12px;
+  border-radius:6px;
+  min-height:120px;
+
+  /* Critical fixes */
+  white-space: pre-wrap !important; /* wrap text */
+  word-break: break-word !important; /* break very long sequences */
+  overflow-x: hidden !important; /* no horizontal scroll */
+  overflow-y: auto; /* allow vertical scroll only */
+
+  color:#dbefff;
+  font-size:13px;
+}
+
+.panel{
+  background:var(--panel);
+  padding:12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.panel h2{
+  margin:0 0 8px 0;
+  font-size:14px;
+  color:var(--accent);
+}
+
+.panel-actions{
+  margin-top:8px;
+  text-align:right;
+}
+button.panel-action{
+  padding:6px 10px;
+  border-radius:6px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+/* Mobile responsive */
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .content{grid-template-columns:1fr}
+}

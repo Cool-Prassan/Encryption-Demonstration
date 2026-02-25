@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biometric Template – Top-Tier Protection Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Biometric Template Protection — Top-Tier Visualizer (Mock)</h1>
+    <p class="lead">Educational demo: see how advanced protection layers transform a mock biometric template. <strong>No real biometric data used.</strong></p>
+  </header>
+
+  <main class="layout">
+    <nav class="sidebar">
+      <button id="btnGenerate">1 • Generate Mock Template</button>
+      <button id="btnProject" disabled>2 • Orthonormal Random Projection</button>
+      <button id="btnQuantize" disabled>3 • Quantize → BioHash</button>
+      <button id="btnAES" disabled>4 • Encrypt (AES-256-GCM)</button>
+      <button id="btnWrap" disabled>5 • Wrap AES Key (PBKDF2/HKDF wrap)</button>
+      <button id="btnSHA3" disabled>6 • SHA-3-256 Hash</button>
+      <button id="btnFuzzy" disabled>7 • Fuzzy Commitment (sim)</button>
+      <button id="btnHomo" disabled>8 • Homomorphic (toy) Demo</button>
+
+      <hr/>
+
+      <label class="small">Wrap passphrase (demo KEM)</label>
+      <input id="passphrase" type="password" placeholder="demo passphrase (replace for KEM)" />
+
+      <button id="btnExport" disabled>Export final protected blob (download)</button>
+      <button id="btnReset">Reset</button>
+
+      <div class="note">
+        <strong>Notes</strong>
+        <p>This is a highly strengthened educational demo. To move to production you would replace the passphrase key-wrap with a real PQ KEM (Kyber) WASM implementation and use a vetted cancelable transform scheme (orthonormal projection + quantization + secure sketch / fuzzy extractor).</p>
+      </div>
+    </nav>
+
+    <section class="content">
+      <div class="panel">
+        <h2>Raw Template (128-D)</h2>
+        <pre id="rawBox">—</pre>
+        <div class="panel-actions"><button id="copyRaw">Copy</button></div>
+      </div>
+
+      <div class="panel">
+        <h2>Cancelable — Orthonormal Projection</h2>
+        <pre id="projectBox">—</pre>
+        <div class="panel-actions"><button id="downloadProj">Download matrix</button></div>
+      </div>
+
+      <div class="panel">
+        <h2>Quantized BioHash (binary)</h2>
+        <pre id="quantBox">—</pre>
+      </div>
+
+      <div class="panel">
+        <h2>AES-256-GCM Encrypted Blob</h2>
+        <pre id="aesBox">—</pre>
+        <div class="panel-actions"><button id="copyAES">Copy</button></div>
+      </div>
+
+      <div class="panel">
+        <h2>Wrapped Key (PBKDF2/HKDF) — Simulated KEM</h2>
+        <pre id="wrapBox">—</pre>
+      </div>
+
+      <div class="panel">
+        <h2>SHA-3-256 Digest</h2>
+        <pre id="sha3Box">—</pre>
+      </div>
+
+      <div class="panel">
+        <h2>Fuzzy Commitment (sim)</h2>
+        <pre id="fuzzyBox">—</pre>
+      </div>
+
+      <div class="panel">
+        <h2>Homomorphic (toy) — Encrypted Add Demo</h2>
+        <pre id="homoBox">—</pre>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/js-sha3@0.8.0/build/sha3.min.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
